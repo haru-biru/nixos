@@ -11,7 +11,6 @@ let
     "kitty"
     "tmux"
     "nvim"
-    "yazi"
     "fastfetch"
     "noctalia"
     "kdeglobals"

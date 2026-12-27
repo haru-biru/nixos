@@ -22,10 +22,9 @@
   };
 
   environment.systemPackages = with pkgs; [
+    nemo-with-extensions
     brave-origin
-    nautilus
     kitty
-    yazi
     neovim
     tree-sitter
     ripgrep
@@ -39,11 +38,6 @@
   programs.dconf.enable = true;
   services.udisks2.enable = true;
   services.gvfs.enable = true;
-
-  programs.nautilus-open-any-terminal = {
-    enable = true;
-    terminal = "kitty";
-  };
 
   fonts.packages = with pkgs; [
     nerd-fonts.jetbrains-mono
