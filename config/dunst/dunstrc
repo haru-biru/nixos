@@ -1,0 +1,59 @@
+[global]
+  origin = top-center
+  offset = (0, 30)
+  width = 300
+  height = (0, 200)
+  font = JetBrainsMono Nerd Font 12
+  gap_size = 8
+  notification_limit = 6
+  stack_duplicates = true
+  indicate_hidden = yes
+  format = "<b>%s</b>\n%b"
+
+  alignment = left
+  corner_radius = 12
+  frame_width = 2
+  padding = 12
+  horizontal_padding = 12
+
+  icon_position = left
+  icon_corner_radius = 12
+  max_icon_size = 48
+
+  progress_bar = true
+  progress_bar_height = 12
+  progress_bar_frame_width = 1
+  progress_bar_corner_radius = 6
+  progress_bar_min_width = 200
+  progress_bar_max_width = 300
+
+  mouse_left_click = close_current
+  mouse_middle_click = do_action, close_current
+  mouse_right_click = close_all
+
+[urgency_low]
+  background = "#1e1e2eff"
+  foreground = "#bac2de"
+  frame_color = "#45475a"
+  highlight = "#45475a"
+  timeout = 4
+
+[urgency_normal]
+  background = "#1e1e2eff"
+  foreground = "#cdd6f4"
+  frame_color = "#89b4fa"
+  highlight = "#89b4fa"
+  timeout = 8
+
+[urgency_critical]
+  background = "#1e1e2eff"
+  foreground = "#cdd6f4"
+  frame_color = "#f38ba8"
+  highlight = "#f38ba8"
+  timeout = 0
+
+[osd]
+  appname = "osd"
+  history_ignore = yes
+  timeout = 2
+  format = "%s"

@@ -1,0 +1,18 @@
+{ inputs, config, lib, pkgs, ... }:
+
+{
+  imports = [ ./noctalia.nix ];
+ 
+  programs.niri.enable = true;
+
+  environment.sessionVariables.NIXOS_OZONE_WL = "1";
+  systemd.user.services.niri.enableDefaultPath = false;
+  security.polkit.enable = true;
+ 
+  environment.systemPackages = with pkgs; [
+    xwayland-satellite
+    hyprpolkitagent
+    qt5.qtwayland
+    qt6.qtwayland
+  ];
+}

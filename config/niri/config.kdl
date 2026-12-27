@@ -1,0 +1,117 @@
+// This config is in the KDL format: https://kdl.dev
+// "/-" comments out the following node.
+// Check the wiki for a full description of the configuration:
+// https://niri-wm.github.io/niri/Configuration:-Introduction
+
+input {
+  keyboard {
+    xkb {
+      layout "us"
+    }
+    repeat-delay 300
+    repeat-rate 30
+  }
+  touchpad {
+    tap
+    natural-scroll
+    accel-speed 0.3
+    accel-profile "adaptive"
+    scroll-factor 1.0
+    scroll-method "two-finger"
+  }
+  mouse {
+    accel-speed 1.0
+    accel-profile "flat"
+  }
+  focus-follows-mouse max-scroll-amount="30%"
+}
+
+output "eDP-1" {
+  mode "1920x1080@60"
+  scale 1.25
+  transform "normal"
+  position x=0 y=0
+  hot-corners {
+      top-left
+  }
+}
+
+layout {
+  gaps 6
+  center-focused-column "never"
+  default-column-width { proportion 0.5; }
+  preset-column-widths {
+    proportion 0.33333
+    proportion 0.5
+    proportion 0.66667
+  }
+  focus-ring {
+    off
+    width 2
+    active-gradient from="#89b4fa" to="#f5c2e7" angle=135 in="oklab"
+    inactive-gradient from="#45475a" to="#585b70"
+  }
+  border {
+    width 2
+    active-gradient from="#89b4fa" to="#f5c2e7" angle=135 in="oklab"
+    inactive-gradient from="#45475a" to="#585b70"
+    urgent-color "#f38ba8"
+  }
+  shadow {
+    softness 10
+    spread 10
+    offset x=0 y=10
+    color "#000010"
+  }
+}
+
+spawn-at-startup "noctalia"
+screenshot-path "~/Pictures/Screenshots/Screenshot %H:%M %d-%b-%Y.png"
+prefer-no-csd
+
+hotkey-overlay {
+  skip-at-startup
+  hide-not-bound
+}
+
+environment {
+  GDK_BACKEND "wayland"
+}
+
+cursor {
+  xcursor-theme "Bibata-Modern-Classic"
+  xcursor-size 24
+}
+
+window-rule {
+  geometry-corner-radius 12
+  clip-to-geometry true
+  open-maximized false
+  open-maximized-to-edges false
+  background-effect {
+    blur true
+    xray true
+  }
+}
+
+window-rule {
+  match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+  open-floating true
+}
+
+window-rule {
+  match app-id=r#"^org\.keepassxc\.KeePassXC$"#
+  match app-id=r#"^org\.gnome\.World\.Secrets$"#
+  block-out-from "screen-capture"
+}
+
+layer-rule {
+  match namespace="^noctalia-backdrop"
+  place-within-backdrop true
+}
+
+debug {
+  honor-xdg-activation-with-invalid-serial
+}
+
+include "binds.kdl"

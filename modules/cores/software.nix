@@ -1,0 +1,58 @@
+{ inputs, config, lib, pkgs, ... }:
+
+{
+  users.users."iwan" = {
+    isNormalUser = true;
+    description = "iwan";
+    extraGroups = [ "networkmanager" "wheel" "video" "render" "kvm" ];
+    shell = pkgs.zsh;
+    packages = with pkgs; [
+      gcc
+      curl
+      wget
+      perl
+      cmake
+      unzip
+      sassc
+      wmctrl
+      gnumake
+      fastfetch
+      btop
+    ];
+  };
+
+  environment.systemPackages = with pkgs; [
+    brave-origin
+    nautilus
+    kitty
+    yazi
+    neovim
+    tree-sitter
+    ripgrep
+    fzf
+    fd
+  ];
+
+  programs.kdeconnect.enable = true;
+  programs.zsh.enable = true;
+  programs.tmux.enable = true;
+  programs.dconf.enable = true;
+  services.udisks2.enable = true;
+  services.gvfs.enable = true;
+
+  programs.nautilus-open-any-terminal = {
+    enable = true;
+    terminal = "kitty";
+  };
+
+  fonts.packages = with pkgs; [
+    nerd-fonts.jetbrains-mono
+  ];
+  
+  xdg.terminal-exec = {
+    enable = true;
+    settings = {
+      default = [ "kitty.desktop" ];
+    };
+  };
+}
