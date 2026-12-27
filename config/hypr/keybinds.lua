@@ -5,8 +5,8 @@
 ---------------------
 
 local terminal = "kitty"
+local filemanager = "nemo"
 local browser = "brave-origin"
-local filemanager = "nautilus"
 local launcher = "rofi -show drun"
 local clipboard = "cliphist list | rofi -dmenu -display-columns 2 -theme clipboard | cliphist decode | wl-copy"
 local MOD = "SUPER"

@@ -64,8 +64,8 @@ hl.window_rule({
 })
 
 hl.window_rule({
-	name = "nautilus-ws2",
-	match = { class = "^(org\\.gnome\\.Nautilus)$" },
+	name = "nemo-ws2",
+	match = { class = "^(nemo)$" },
 	workspace = "2",
 })
 
@@ -77,14 +77,14 @@ hl.window_rule({
 })
 
 hl.window_rule({
-	name = "audacity-ws3",
-	match = { class = "^([Aa]udacity4)$" },
+	name = "inkscape-ws3",
+	match = { class = "^(org\\.inkscape\\.Inkscape)$" },
 	workspace = "3",
 })
 
 hl.window_rule({
-	name = "inkscape-ws3",
-	match = { class = "^(org\\.inkscape\\.Inkscape)$" },
+	name = "audacity-ws3",
+	match = { class = "^([Aa]udacity4)$" },
 	workspace = "3",
 })
 
