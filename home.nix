@@ -60,14 +60,6 @@
 
       PS1='╭─%F{green}%n@%m%f %U%F{blue}%~%f%u %B''${PS1_CMD1}%b
       ╰─%(!.#.$) '
-
-      function y() {
-        local tmp cwd; tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
-        command yazi "$@" --cwd-file="$tmp"
-        IFS= read -r -d $'\0' cwd < "$tmp"
-        [ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd" || builtin true
-        command rm -f -- "$tmp"
-      }
     '';
   };
 }

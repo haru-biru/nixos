@@ -11,8 +11,8 @@
 
   environment.systemPackages = with pkgs; [
     kdePackages.kdenlive
-    audacity
     inkscape
+    audacity
     lmms
     cmus
     mpv
