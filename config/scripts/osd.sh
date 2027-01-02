@@ -7,6 +7,7 @@
 ico_vol=" "
 ico_vol_mute=" "
 ico_vol_crit=" "
+ico_vol_low=" "
 ico_mic="󰍬 "
 ico_mic_mute="󰍭 "
 ico_mic_crit="󰍯 "
@@ -16,7 +17,7 @@ step=5
 tag="x-dunst-stack-tag:osd"
 
 audio_osd() {
-  local icon="$1" icon_mute="$2" icon_crit="$3" target="$4" out vol bar urg text
+  local icon="$1" icon_mute="$2" icon_crit="$3" icon_low="$4" target="$5" out vol bar urg text
 
   out=$(wpctl get-volume "$target") || return
   vol=$(awk '{printf "%d", $2 * 100 + 0.5}' <<<"$out")
@@ -34,6 +35,8 @@ audio_osd() {
     bar=100
     urg=critical
     icon=$icon_crit
+  elif ((vol <= 50)); then
+    icon=$icon_low
   fi
 
   dunstify -a osd -u "$urg" -t 2000 -h "string:$tag" -h int:value:"$bar" "$icon $text"
@@ -46,7 +49,7 @@ volume)
   down) wpctl set-volume @DEFAULT_AUDIO_SINK@ "${step}%-" ;;
   mute) wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle ;;
   esac
-  audio_osd "$ico_vol" "$ico_vol_mute" "$ico_vol_crit" @DEFAULT_AUDIO_SINK@
+  audio_osd "$ico_vol" "$ico_vol_mute" "$ico_vol_crit" "$ico_vol_low" @DEFAULT_AUDIO_SINK@
   ;;
 mic)
   case "$2" in
@@ -54,7 +57,7 @@ mic)
   down) wpctl set-volume @DEFAULT_AUDIO_SOURCE@ "${step}%-" ;;
   mute) wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle ;;
   esac
-  audio_osd "$ico_mic" "$ico_mic_mute" "$ico_mic_crit" @DEFAULT_AUDIO_SOURCE@
+  audio_osd "$ico_mic" "$ico_mic_mute" "$ico_mic_crit" "$ico_mic" @DEFAULT_AUDIO_SOURCE@
   ;;
 brightness)
   case "$2" in

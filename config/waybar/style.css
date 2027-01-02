@@ -65,7 +65,7 @@ tooltip label {
 #cpu:hover,
 #mpris:hover,
 #network:hover,
-#pulseaudio:hover,
+#pulseaudio.normal:hover,
 #battery:hover {
   border-radius: 8px;
 }
@@ -122,13 +122,26 @@ tooltip label {
 /* modules-right */
 #network.disconnected {
   border-radius: 6px;
+  background: @white;
+  color: @bg;
+}
+
+#pulseaudio {
+  border-radius: 6px;
   background: @red;
   color: @bg;
 }
 
-#pulseaudio.muted {
+#pulseaudio.normal {
+  border-radius: 12px;
+  background: @black;
+  color: @fg;
+}
+
+#pulseaudio.muted,
+#pulseaudio.normal.muted {
   border-radius: 6px;
-  background: @red;
+  background: @white;
   color: @bg;
 }
 
