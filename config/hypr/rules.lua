@@ -43,10 +43,13 @@ hl.window_rule({
 	float = true,
 })
 
-hl.layer_rule({
-	match = { namespace = "qs-bar" },
-	blur = true,
-	ignore_alpha = 0.5,
+hl.window_rule({
+	name = "btop-float",
+	match = { class = "^btop-float$" },
+	float = true,
+	size = { "(monitor_w*0.9)", "(monitor_h*0.8)" },
+	center = true,
+	stay_focused = true,
 })
 
 -- WS 1: Terminal

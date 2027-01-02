@@ -40,8 +40,8 @@ tooltip label {
 .modules-center,
 .modules-right {
   background: alpha(@bg, 0.9);
-  border-radius: 18px;
-  padding: 0 12px;
+  border-radius: 12px;
+  padding: 0 6px;
 }
 
 /* global */
@@ -52,18 +52,42 @@ tooltip label {
 #pulseaudio,
 #battery,
 #tray {
-  padding: 0 4px;
+  min-height: 24px;
+  margin: 6px 0px;
+  padding: 0 10px;
+  border-radius: 12px;
+  background: @black;
   color: @fg;
+  transition: all 0.2s ease;
+}
+
+#clock:hover,
+#cpu:hover,
+#mpris:hover,
+#network:hover,
+#pulseaudio:hover,
+#battery:hover {
+  border-radius: 8px;
 }
 
 /* modules-left */
-#clock.time { color: @white; }
-#clock.date { color: @white; }
+#cpu.warning  {
+  border-radius: 6px;
+  background: @yellow;
+  color: @bg;
+}
 
-#cpu.warning  { color: @yellow; }
-#cpu.critical { color: @red; }
+#cpu.critical {
+  border-radius: 6px;
+  background: @red;
+  color: @bg;
+}
 
-#mpris.paused { color: @white; }
+#mpris.paused {
+  border-radius: 6px;
+  background: @white;
+  color: @bg;
+}
 
 /* modules-center */
 #workspaces button {
@@ -90,20 +114,41 @@ tooltip label {
 }
 
 #workspaces button.urgent {
+  border-radius: 6px;
   background: @red;
   color: @bg;
 }
 
 /* modules-right */
-#network.disconnected { color: @black; }
-#pulseaudio.muted     { color: @black; }
+#network.disconnected {
+  border-radius: 6px;
+  background: @red;
+  color: @bg;
+}
+
+#pulseaudio.muted {
+  border-radius: 6px;
+  background: @red;
+  color: @bg;
+}
 
 #battery.charging,
 #battery.plugged,
 #battery.full,
 #battery.not-charging {
-  color: @green;
+  border-radius: 6px;
+  background: @green;
+  color: @bg;
 }
 
-#battery.warning:not(.charging)  { color: @yellow; }
-#battery.critical:not(.charging) { color: @red; }
+#battery.warning:not(.charging) {
+  border-radius: 6px;
+  background: @yellow;
+  color: @bg;
+}
+
+#battery.critical:not(.charging) {
+  border-radius: 6px;
+  background: @red;
+  color: @bg;
+}

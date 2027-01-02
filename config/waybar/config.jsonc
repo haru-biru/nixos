@@ -2,7 +2,7 @@
   "layer": "top",
   "position": "top",
   "height": 36,
-  "spacing": 12,
+  "spacing": 6,
   "margin-top": 4,
   "margin-left": 4,
   "margin-right": 4,
@@ -27,8 +27,8 @@
   "cpu": {
     "format": "  CPU {usage}%",
     "interval": 2,
-    "tooltip": false,
-    "states": { "warning": 50, "critical": 80 }
+    "states": { "warning": 50, "critical": 80 },
+    "on-click": "pgrep -x btop > /dev/null && pkill -x btop || kitty --class btop-float btop"
   },
 
   "mpris": {
@@ -62,9 +62,9 @@
   "pulseaudio": {
     "format": "{icon} {volume}%",
     "format-muted": "  Mute",
-    "cursor": false,
     "scroll-step": 0,
-    "format-icons": { "default": [" ", " ", " "] }
+    "format-icons": { "default": [" ", " ", " "] },
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
   },
 
   "battery": {
